@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forward Deployed Engineer Roadmap | AI with Unnati</title>
+<meta name="description" content="A free guide by Unnati Tripathi: Anthropic's official Claude Forward Deployed Engineer learning path, the free versions of its courses, a 6-step roadmap and the GitHub repos you need.">
+<meta name="theme-color" content="#D02B2F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D02B2F;
+    --red-deep:#B32226;
+    --cream:#FFF8E7;
+    --cream-2:#FAEEDC;
+    --sage-bg:#F3F0DE;
+    --sage:#7F9478;
+    --ink:#1E1E1E;
+    --ink-soft:#4A4644;
+    --line:#E7DDC9;
+    --code:#1A1714;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .display{font-family:"Anton","Impact","Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+  .eyebrow{font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--red)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header.site{border-bottom:2px solid var(--line);padding:28px 0 20px;text-align:center}
+  header.site .brand{font-size:clamp(28px,6vw,40px);color:var(--red);text-decoration:none}
+  header.site nav{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  header.site nav a{text-decoration:none;color:var(--ink-soft)}
+  header.site nav a:hover{color:var(--red)}
+
+  /* Hero */
+  .hero{background:var(--red);color:var(--cream);padding:60px 0 54px}
+  .byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:17px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);padding:7px 14px;text-decoration:none;font-family:"Anton",sans-serif;letter-spacing:.12em;font-size:14px;text-transform:uppercase;color:var(--cream)}
+  .chip:hover{background:rgba(255,255,255,.24)}
+  .chip svg{width:14px;height:14px}
+  .tag{display:inline-block;margin-top:30px;background:var(--cream);color:var(--red);padding:9px 16px 7px;font-size:16px;letter-spacing:.14em}
+  .hero h1{font-size:clamp(46px,11vw,98px);margin:20px 0 24px;max-width:13ch}
+  .hero p.lede{font-size:clamp(19px,2.6vw,23px);max-width:44ch;margin:0;color:#FFF3E6}
+  .hero-cta{margin-top:34px;background:var(--cream);color:var(--ink);padding:24px 24px 22px;border-left:6px solid var(--ink);max-width:640px}
+  .hero-cta .label{font-weight:700;font-size:16px}
+  .hero-cta .label strong{color:var(--red)}
+  .hero-cta p{margin:6px 0 16px;font-size:17px;color:var(--ink-soft)}
+
+  /* Sections */
+  section.block{padding:66px 0 6px}
+  section.block h2{font-size:clamp(36px,7vw,58px);margin:12px 0 16px}
+  .intro{max-width:62ch;color:var(--ink-soft);margin:0 0 28px}
+  h3.sub{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:26px;margin:34px 0 10px}
+
+  .why{background:var(--sage-bg);border-left:6px solid var(--sage);padding:24px 26px;margin:0}
+  .why .eyebrow{color:var(--sage)}
+  .why p{margin:8px 0 0}
+
+  /* Feature strip */
+  .flow{display:grid;gap:0;border:2px solid var(--ink);background:#fff}
+  .flow div{padding:18px 20px;border-bottom:2px solid var(--ink)}
+  .flow div:last-child{border-bottom:0}
+  .flow b{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:20px;color:var(--red);margin-bottom:2px}
+
+  /* Steps */
+  .steps{list-style:none;padding:0;margin:0;counter-reset:s;border-top:2px solid var(--ink)}
+  .steps > li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-bottom:2px solid var(--ink)}
+  .steps > li::before{content:counter(s);font-family:"Anton",sans-serif;font-size:48px;line-height:.9;color:var(--red)}
+  .steps h4{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:22px;margin:0 0 6px}
+  .steps p{margin:0 0 8px;color:var(--ink-soft)}
+  .steps ul{margin:4px 0 0;padding-left:20px;color:var(--ink-soft)}
+  .steps li li{margin:4px 0}
+  .ui{display:inline-block;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--ink);padding:0 7px;font-size:.92em;white-space:nowrap}
+
+  /* Buttons */
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{display:inline-block;background:var(--red);color:var(--cream);text-decoration:none;font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:16px;padding:14px 20px 12px;border:0;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--red-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+  /* Scene cards */
+  .scenes{display:grid;gap:22px}
+  .scene{background:#fff;border:2px solid var(--ink);padding:24px 22px}
+  .scene.alt{background:var(--cream-2)}
+  .scene h3{font-size:clamp(26px,5vw,36px);margin:8px 0 6px}
+  .scene .who{color:var(--ink-soft);margin:0 0 14px}
+  .badge{display:inline-block;font-family:"Anton",sans-serif;letter-spacing:.12em;font-size:13px;text-transform:uppercase;padding:4px 10px 3px;background:var(--ink);color:var(--cream)}
+  .badge.red{background:var(--red)}
+  .script{display:grid;gap:10px;margin:0 0 6px}
+  .line{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+  .line .spk{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:14px;padding:6px 8px 4px;text-align:center;color:#fff;background:var(--ink)}
+  .line .spk.b{background:var(--red)}
+  .line .spk.c{background:var(--sage)}
+  .code{position:relative;background:var(--code);color:#F3E9DA;padding:14px 14px}
+  .code pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;padding-right:78px}
+  .code .copy{position:absolute;top:9px;right:9px;font-family:"Anton",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:13px;background:var(--red);color:#fff;border:0;padding:7px 11px 5px;cursor:pointer}
+  .code .copy:hover{background:var(--red-deep)}
+  .trans{font-size:15px;color:var(--ink-soft);margin:10px 0 0}
+
+  /* Tag cheat sheet */
+  .tags-grid{display:grid;gap:16px}
+  .tagbox{background:#fff;border:2px solid var(--ink);padding:20px 20px}
+  .tagbox h4{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:21px;margin:0 0 6px}
+  .tagbox p{margin:0 0 10px;color:var(--ink-soft);font-size:16px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--code);color:#F3E9DA;padding:5px 9px;border:0;cursor:pointer}
+  .pill:hover{background:var(--red)}
+
+  .note{background:#fff;border:2px solid var(--ink);padding:18px 20px;margin:12px 0}
+  .note b{color:var(--red)}
+
+  /* CTA band */
+  .cta-band{background:var(--red);padding:66px 0;margin-top:76px}
+  .cta-card{background:var(--cream);padding:32px 26px 30px;margin-bottom:22px}
+  .cta-card:last-child{margin-bottom:0}
+  .cta-card h3{font-size:clamp(30px,6vw,46px);margin:10px 0 14px}
+  .cta-card p{margin:0 0 20px;color:var(--ink-soft);max-width:56ch}
+  .keyword{display:inline-block;font-family:"Anton",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);letter-spacing:.06em;line-height:1;border:3px dashed var(--red);padding:12px 22px 8px;margin:4px 0 18px}
+
+  footer.site{padding:52px 0 58px;text-align:center;color:var(--ink-soft);font-size:16px}
+  footer.site .name{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:26px;color:var(--ink)}
+  footer.site .title{margin:4px 0 12px}
+  footer.site a{color:var(--red);font-weight:700;text-decoration:none}
+  footer.site .fine{margin:22px auto 0;font-size:13px;max-width:60ch}
+  footer.site .copy{margin-top:18px;font-size:15px}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);font-weight:700;padding:10px 20px;opacity:0;transition:.25s;pointer-events:none;z-index:10}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (min-width:760px){
+    .wrap{padding:0 24px}
+    .flow{grid-template-columns:repeat(3,1fr)}
+    .flow div{border-bottom:0;border-right:2px solid var(--ink)}
+    .flow div:last-child{border-right:0}
+    .tags-grid{grid-template-columns:1fr 1fr}
+    .scene{padding:28px 28px}
+  }
+  @media (max-width:520px){
+    body{font-size:17px}
+    .steps > li{grid-template-columns:46px 1fr}
+    .steps > li::before{font-size:38px}
+    .line{grid-template-columns:1fr;gap:4px}
+    .line .spk{justify-self:start}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+  .partner{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,248,231,.6);padding:6px 12px 5px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-family:"Anton",sans-serif;color:var(--cream)}
+  .compare{display:grid;gap:0;border:2px solid var(--ink)}
+  .compare div{padding:18px 20px;background:#fff;border-bottom:2px solid var(--ink)}
+  .compare div:last-child{border-bottom:0;background:var(--cream-2)}
+  .compare b{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:20px;margin-bottom:2px}
+  .compare .bad b{color:var(--ink)} .compare .good b{color:var(--red)}
+  @media (min-width:760px){.compare{grid-template-columns:1fr 1fr}.compare div{border-bottom:0;border-right:2px solid var(--ink)}.compare div:last-child{border-right:0}}
+  p code,li code,.note code,.why code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#fff;border:1.5px solid var(--line);padding:1px 6px;word-break:break-word}
+  .why a,.note a,.steps a{color:var(--red);font-weight:700}
+</style>
+<style>
+  header.site nav{padding:0 16px}
+  .tbl{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);font-size:16px}
+  .tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1.5px solid var(--line);vertical-align:top}
+  .tbl th{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:15px;background:var(--ink);color:var(--cream)}
+  .tbl td.n{font-family:"Anton",sans-serif;font-size:22px;color:var(--red);width:36px}
+  .tbl td small{display:block;color:var(--ink-soft);font-size:14px;margin-top:2px}
+  .tbl a{color:var(--red);font-weight:700}
+  .tbl .lock{font-weight:700;color:var(--ink-soft);font-size:14px}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:8px}
+  .part-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:34px 0 12px}
+  .part-head h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:0}
+  .part-head span{color:var(--ink-soft);font-weight:700;font-size:15px}
+  .alert{background:#fff;border:3px solid var(--red);padding:20px 22px;margin:0}
+  .alert b.t{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:22px;color:var(--red);margin-bottom:4px}
+  .alert p{margin:6px 0 0}
+  .res{list-style:none;padding:0;margin:10px 0 0}
+  .res li{margin:6px 0;padding-left:22px;position:relative}
+  .res li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+  .res a{font-weight:700}
+  .week{display:inline-block;font-family:"Anton",sans-serif;letter-spacing:.1em;font-size:13px;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:3px 9px 2px;margin-bottom:6px}
+  .repo-grid{display:grid;gap:14px}
+  .repo{background:#fff;border:2px solid var(--ink);padding:18px 18px;text-decoration:none;display:block}
+  .repo:hover{border-color:var(--red)}
+  .repo .nm{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:15px;color:var(--red);word-break:break-all}
+  .repo .st{float:right;font-weight:700;font-size:14px;color:var(--ink-soft);margin-left:8px}
+  .repo p{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
+  @media (min-width:760px){.repo-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="brand display" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">AI with Unnati</a>
+  <nav aria-label="Guide sections">
+    <a href="#path">The 11 courses</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#repos">GitHub repos</a>
+    <a href="#pilot">Pilot plan</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="byline">
+      <span>A free guide by <strong>Unnati Tripathi</strong></span>
+      <a class="chip" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        @aiwithunnati
+      </a>
+    </div>
+
+    <span class="tag display">Free roadmap · FDE 2027</span>
+    <h1 class="display">Become a Forward Deployed Engineer in 2027</h1>
+    <p class="lede">Anthropic released an official Claude Forward Deployed Engineer learning path: 11 courses, about 9.5 hours, in 3 parts. Here's the course link, the free version of each course, a step-by-step roadmap and the GitHub repos you need to start building.</p>
+
+    <div class="hero-cta">
+      <div class="label">The official path: <strong>Claude Forward Deployed Engineer</strong></div>
+      <p>Self-paced, about 9.5 hours. It ends with you writing a pilot plan for a real customer use case.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://anthropic-partners.skilljar.com/path/claude-fde" target="_blank" rel="noopener">Open the official path</a>
+        <a class="btn ghost" href="#roadmap">See the roadmap</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS NOTE -->
+<section class="block" style="padding-top:54px">
+  <div class="wrap">
+    <div class="alert">
+      <b class="t">Read this first: who can register</b>
+      <p>The official path lives on Anthropic's Partner Academy, and registration is open to <strong>Claude Partner Network members</strong>. That means your company has to be a Claude partner, so ask your manager if you work at a consultancy, agency or IT services company.</p>
+      <p><strong>Not at a partner? You can still learn almost all of it for free.</strong> 8 of the 11 courses are on Anthropic's free <a href="https://academy.claude.com/" target="_blank" rel="noopener">Claude Academy</a>, and for the other 3 we've picked free Anthropic courses that cover the same ground. Every link is below.</p>
+    </div>
+
+    <div class="why" style="margin-top:22px">
+      <span class="eyebrow">What is a Forward Deployed Engineer?</span>
+      <p>An engineer who works directly with a customer's team. You understand their problem, build a working prototype inside their systems, run a pilot to prove it works, and help them roll it out. Half engineer, half consultant, which is why the path covers both building and delivering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE PATH -->
+<section class="block" id="path">
+  <div class="wrap">
+    <span class="eyebrow">Part 01 · The official path</span>
+    <h2 class="display">All 11 courses, in 3 parts</h2>
+    <p class="intro">Here is the official course order. The last column tells you where to take each course for free.</p>
+
+    <div class="part-head"><h3>1 · Foundations</h3><span>about 3 hours</span></div>
+    <p class="intro" style="margin-bottom:12px">How AI models work, what they can't do, and how to pick the right model for a job.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>#</th><th>Course</th><th>Free for everyone?</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>AI Capabilities and Limitations<small>About 60 min. The limits you'll explain to users from day one.</small></td><td><a href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank" rel="noopener">Yes, Claude Academy</a><small>The free version is a fuller 3.5 hour course.</small></td></tr>
+        <tr><td class="n">2</td><td>AI Fluency for Builders<small>About 45 min. Delegation, description, discernment and diligence, applied to building.</small></td><td><a href="https://academy.claude.com/courses/ai-fluency-for-builders" target="_blank" rel="noopener">Yes, Claude Academy</a></td></tr>
+        <tr><td class="n">3</td><td>Claude Platform and Model Foundations<small>About 60 min. The four decisions before you write a prompt: entry point, features, model and context.</small></td><td><span class="lock">Partners only</span><small>Free alternative: <a href="https://academy.claude.com/courses/building-with-the-claude-api" target="_blank" rel="noopener">Building with the Claude API</a></small></td></tr>
+        <tr><td class="n">4</td><td>Choosing the right Claude model<small>About 10 min. Which model fits which kind of task.</small></td><td><a href="https://academy.claude.com/tutorials/choosing-a-claude-model-for-work" target="_blank" rel="noopener">Yes, Claude Academy</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="part-head"><h3>2 · Building</h3><span>about 5 hours</span></div>
+    <p class="intro" style="margin-bottom:12px">The Claude API, agentic workflows, Claude Code, MCP and reusable agent skills.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>#</th><th>Course</th><th>Free for everyone?</th></tr></thead>
+      <tbody>
+        <tr><td class="n">5</td><td>Claude Platform 101<small>About 90 min. From your first API call to the agent loop, tools, MCP and managed agents.</small></td><td><a href="https://academy.claude.com/courses/claude-platform-101" target="_blank" rel="noopener">Yes, Claude Academy</a></td></tr>
+        <tr><td class="n">6</td><td>Claude Code 101<small>About 60 min. The tool you prototype with in the customer's codebase.</small></td><td><a href="https://academy.claude.com/courses/claude-code-101" target="_blank" rel="noopener">Yes, Claude Academy</a></td></tr>
+        <tr><td class="n">7</td><td>Claude Code in Action<small>About 60 min. Long, hands-off sessions controlled with permission modes, hooks and checks.</small></td><td><a href="https://academy.claude.com/courses/claude-code-in-action" target="_blank" rel="noopener">Yes, Claude Academy</a></td></tr>
+        <tr><td class="n">8</td><td>Introduction to Model Context Protocol<small>About 60 min. Connecting Claude to the customer's systems.</small></td><td><a href="https://academy.claude.com/courses/introduction-to-model-context-protocol" target="_blank" rel="noopener">Yes, Claude Academy</a></td></tr>
+        <tr><td class="n">9</td><td>Introduction to agent skills<small>About 30 min. Packaging what works so the customer's team can reuse it.</small></td><td><a href="https://academy.claude.com/courses/introduction-to-agent-skills" target="_blank" rel="noopener">Yes, Claude Academy</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="part-head"><h3>3 · Delivering the pilot</h3><span>about 100 minutes</span></div>
+    <p class="intro" style="margin-bottom:12px">Finding real customer problems, designing a pilot, measuring success, managing risk and scaling.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>#</th><th>Course</th><th>Free for everyone?</th></tr></thead>
+      <tbody>
+        <tr><td class="n">10</td><td>Delivery Methodology<small>About 40 min. Qualify the use case, design the pilot, capture the baseline, manage adoption and risk.</small></td><td><span class="lock">Partners only</span><small>Free alternative: <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence" target="_blank" rel="noopener">Deploying Claude Enterprise with confidence</a></small></td></tr>
+        <tr><td class="n">11</td><td>Driving enterprise adoption of Claude<small>About 60 min. Taking a customer from first use to scale.</small></td><td><span class="lock">Partners only</span><small>Free alternative: <a href="https://academy.claude.com/courses/building-effective-human-agent-teams" target="_blank" rel="noopener">Building effective human-agent teams</a></small></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="note" style="margin-top:18px"><b>What you can do at the end:</b> write a pilot plan for a real customer use case, covering the baseline you'll measure against, the success measures agreed before building, the first part you'll ship, and how the first users come on board. There's a template for this <a href="#pilot">further down</a>.</div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="block" id="roadmap">
+  <div class="wrap">
+    <span class="eyebrow">Part 02 · The roadmap</span>
+    <h2 class="display">6 steps from zero to FDE-ready</h2>
+    <p class="intro">Our suggested order, about one step a week. Do the courses, then build something at every step. Projects are what get you hired, not certificates.</p>
+
+    <ol class="steps">
+      <li><div>
+        <span class="week">Week 1</span>
+        <h4>Understand the models</h4>
+        <p>Learn what AI can and can't do, and how to pick a model.</p>
+        <ul class="res">
+          <li><a href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank" rel="noopener">AI capabilities and limitations</a> (course 1)</li>
+          <li><a href="https://academy.claude.com/courses/ai-fluency-for-builders" target="_blank" rel="noopener">AI Fluency for builders</a> (course 2)</li>
+          <li><a href="https://academy.claude.com/tutorials/choosing-a-claude-model-for-work" target="_blank" rel="noopener">Choosing a Claude model</a> (course 4)</li>
+          <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic's article on agent patterns</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <span class="week">Week 2</span>
+        <h4>Build with the Claude API</h4>
+        <p>Make your first API call, then build an agent loop with tools.</p>
+        <ul class="res">
+          <li><a href="https://academy.claude.com/courses/claude-platform-101" target="_blank" rel="noopener">Claude Platform 101</a> (course 5)</li>
+          <li><a href="https://platform.claude.com/docs" target="_blank" rel="noopener">Claude Platform docs</a></li>
+          <li>Repos: <a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">claude-cookbooks</a> and <a href="https://github.com/anthropics/claude-quickstarts" target="_blank" rel="noopener">claude-quickstarts</a></li>
+        </ul>
+      </div></li>
+      <li><div>
+        <span class="week">Week 3</span>
+        <h4>Prototype with Claude Code</h4>
+        <p>The tool FDEs use to build fast inside a customer's codebase.</p>
+        <ul class="res">
+          <li><a href="https://academy.claude.com/courses/claude-code-101" target="_blank" rel="noopener">Claude Code 101</a> (course 6)</li>
+          <li><a href="https://academy.claude.com/courses/claude-code-in-action" target="_blank" rel="noopener">Claude Code in Action</a> (course 7)</li>
+          <li>Repos: <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">claude-code</a> and <a href="https://github.com/anthropics/claude-agent-sdk-python" target="_blank" rel="noopener">claude-agent-sdk-python</a></li>
+        </ul>
+      </div></li>
+      <li><div>
+        <span class="week">Week 4</span>
+        <h4>Connect to real systems with MCP and skills</h4>
+        <p>Plug Claude into tools and data, and package what works.</p>
+        <ul class="res">
+          <li><a href="https://academy.claude.com/courses/introduction-to-model-context-protocol" target="_blank" rel="noopener">Introduction to Model Context Protocol</a> (course 8)</li>
+          <li><a href="https://academy.claude.com/courses/introduction-to-agent-skills" target="_blank" rel="noopener">Introduction to agent skills</a> (course 9)</li>
+          <li>Repos: <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">MCP servers</a>, <a href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noopener">MCP Python SDK</a> and <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a></li>
+          <li><strong>Build:</strong> an MCP server for a tool you use every day.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <span class="week">Week 5</span>
+        <h4>Prove it works with evals</h4>
+        <p>Customers trust numbers, not demos. Learn to test an AI system properly. This step isn't in the official path, but the job needs it.</p>
+        <ul class="res">
+          <li><a href="https://academy.claude.com/courses/introduction-to-evals" target="_blank" rel="noopener">Introduction to evals</a></li>
+          <li><a href="https://academy.claude.com/courses/tool-use-with-the-messages-api" target="_blank" rel="noopener">Tool use with the Messages API</a></li>
+          <li><strong>Build:</strong> a small set of test cases that proves your week 4 project works.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <span class="week">Week 6</span>
+        <h4>Learn to deliver a pilot</h4>
+        <p>The part that makes you an FDE and not just a developer.</p>
+        <ul class="res">
+          <li><a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence" target="_blank" rel="noopener">Deploying Claude Enterprise with confidence</a></li>
+          <li><a href="https://academy.claude.com/courses/building-effective-human-agent-teams" target="_blank" rel="noopener">Building effective human-agent teams</a></li>
+          <li><strong>Build:</strong> a pilot plan for a real use case, using the template below.</li>
+        </ul>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- REPOS -->
+<section class="block" id="repos">
+  <div class="wrap">
+    <span class="eyebrow">Part 03 · GitHub repos</span>
+    <h2 class="display">The repos to bookmark</h2>
+    <p class="intro">All official and free. Star counts as of December 2026.</p>
+    <div class="repo-grid">
+      <a class="repo" href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener"><span class="st">★ 56K</span><span class="nm">anthropics/claude-cookbooks</span><p>Ready-made notebooks and recipes for common things you'll build with Claude.</p></a>
+      <a class="repo" href="https://github.com/anthropics/claude-quickstarts" target="_blank" rel="noopener"><span class="st">★ 22K</span><span class="nm">anthropics/claude-quickstarts</span><p>Starter projects you can deploy and adapt for a customer demo.</p></a>
+      <a class="repo" href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener"><span class="st">★ 158K</span><span class="nm">anthropics/claude-code</span><p>Claude Code, the agentic coding tool from courses 6 and 7.</p></a>
+      <a class="repo" href="https://github.com/anthropics/claude-agent-sdk-python" target="_blank" rel="noopener"><span class="st">★ 8.7K</span><span class="nm">anthropics/claude-agent-sdk-python</span><p>Build your own agents on the same engine as Claude Code.</p></a>
+      <a class="repo" href="https://github.com/anthropics/skills" target="_blank" rel="noopener"><span class="st">★ 206K</span><span class="nm">anthropics/skills</span><p>Official agent skills to learn from and reuse (course 9).</p></a>
+      <a class="repo" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener"><span class="st">★ 92K</span><span class="nm">modelcontextprotocol/servers</span><p>Reference MCP servers to study before you build your own (course 8).</p></a>
+      <a class="repo" href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noopener"><span class="st">★ 25K</span><span class="nm">modelcontextprotocol/python-sdk</span><p>The official Python SDK for building MCP servers and clients.</p></a>
+      <a class="repo" href="https://github.com/anthropics/prompt-eng-interactive-tutorial" target="_blank" rel="noopener"><span class="st">★ 40K</span><span class="nm">anthropics/prompt-eng-interactive-tutorial</span><p>Anthropic's hands-on prompt engineering tutorial. Great before week 2.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- PILOT PLAN -->
+<section class="block" id="pilot">
+  <div class="wrap">
+    <span class="eyebrow">Part 04 · The final project</span>
+    <h2 class="display">Your pilot plan template</h2>
+    <p class="intro">The path ends with you writing a pilot plan. Practise with this template on any real business problem: your company, a friend's shop, or a public case study. It's a great portfolio piece.</p>
+    <div class="code"><pre>PILOT PLAN: [use case name]
+
+1. The customer's problem: [who struggles with what, and how often]
+2. Why it's a good fit for Claude: [what Claude does well here, and its limits]
+3. Baseline today: [how long or how much it takes now, measured before building]
+4. Success measures (agreed before building): [e.g. cut handling time from 20 min to 8 min]
+5. First slice to ship: [the smallest part that proves value]
+6. How it's built: [model, Claude Code, API, MCP connections, skills]
+7. How we'll test it: [test cases and who checks the results]
+8. First users: [who tries it first, and how they're onboarded]
+9. Risks and how we handle them: [data, accuracy, security, adoption]
+10. What scaling looks like: [the next team or workload if it works]</pre><button class="copy">Copy</button></div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">After the path</span>
+    <h2 class="display">Good to know</h2>
+    <div class="note"><b>Next credential.</b> Anthropic says the path prepares you for the <strong>Claude Certified Developer, Foundations</strong> exam. The path itself isn't a certification.</div>
+    <div class="note"><b>Want official access?</b> Companies can apply to the <a href="https://claude.com/partners" target="_blank" rel="noopener">Claude Partner Network</a>. Once your company is in, sign in to the <a href="https://anthropic-partners.skilljar.com/" target="_blank" rel="noopener">Partner Academy</a> with your work email and register for the path.</div>
+    <div class="note"><b>Claude Academy is free.</b> Sign in to save your progress and earn completion badges.</div>
+    <div class="note"><b>Things change.</b> Course names, lengths and access can change, so check the course page before you start.</div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-card">
+      <span class="eyebrow">Start today</span>
+      <h3 class="display">Take course 1 for free</h3>
+      <p>Start with AI capabilities and limitations on Claude Academy, then follow the roadmap one week at a time.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank" rel="noopener">Start course 1</a>
+        <a class="btn ghost" href="https://anthropic-partners.skilljar.com/path/claude-fde" target="_blank" rel="noopener">Official path</a>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <span class="eyebrow">More free roadmaps</span>
+      <h3 class="display">Follow AI with Unnati</h3>
+      <p>Free courses, AI tools and step-by-step guides that save you hours. Follow along so you don't miss the next one.</p>
+      <a class="btn" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">Follow @aiwithunnati</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="name">Unnati Tripathi</div>
+    <div class="title">AI Educator &amp; Content Creator · CEO &amp; Co-Founder, Maester Labs</div>
+    <a href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">@aiwithunnati</a>
+    <div class="copy">© 2026 Unnati Tripathi. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tm;
+  function show(){toast.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('show')},1400)}
+  function fallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+  function copy(txt,done){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){fallback(txt);done()})}else{fallback(txt);done()}}
+  document.querySelectorAll('.code .copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      copy(b.parentElement.querySelector('pre').textContent,function(){b.textContent='Copied';show();setTimeout(function(){b.textContent='Copy'},1300)});
+    });
+  });
+  document.querySelectorAll('.pill').forEach(function(p){
+    p.addEventListener('click',function(){copy(p.getAttribute('data-copy')||p.textContent,show)});
+  });
+})();
+</script>
+</body>
+</html>
